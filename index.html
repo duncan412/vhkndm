@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nl">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Doorverwijzen…</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0
+      }
+
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+        color: #111;
+        background: #f7f7f8
+      }
+
+      .wrap {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        box-sizing: border-box
+      }
+
+      .image {
+        width: 220px;
+        height: 220px;
+        margin-bottom: 20px
+      }
+
+      h1 {
+        font-size: 20px;
+        margin: 0 0 8px
+      }
+
+      .count {
+        font-size: 16px;
+        color: #333
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <img id="hero" class="image" src="" alt="logo" />
+
+      <h1 id="message">Doorverwijzen…</h1>
+      <div class="count">Je wordt over <strong id="count">5</strong> seconden doorverwezen.</div>
+
+      <footer id="footer" style="margin-top:18px;font-size:13px;color:#666">
+        Vectors and icons by <a href="https://www.svgrepo.com" target="_blank" rel="noopener">SVG Repo</a>
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        const host = (location.hostname || '').toLowerCase();
+        let target, imageUrl, messageText;
+
+        // Image choices provided by user
+        const images = {
+          cabinet: 'https://www.svgrepo.com/show/460569/cabinet.svg',
+          brick: 'https://www.svgrepo.com/show/246839/brick-wall-wall.svg'
+        };
+
+        if (host.includes('naardemuur')) {
+          target = 'https://vanhetkastje.nl';
+          messageText = 'Van de muur naar het kastje';
+          imageUrl = images.brick;
+        } else {
+          target = 'https://naardemuur.nl';
+          messageText = 'Van het kastje naar de muur';
+          imageUrl = images.cabinet;
+        }
+
+        document.title = messageText;
+        document.getElementById('message').textContent = messageText;
+
+        const hero = document.getElementById('hero');
+        hero.src = imageUrl;
+        hero.alt = messageText;
+
+        const countEl = document.getElementById('count');
+        let seconds = 5;
+
+        let timer = setInterval(function () {
+          seconds -= 1;
+          countEl.textContent = seconds;
+          if (seconds <= 0) {
+            clearInterval(timer);
+            window.location.href = target;
+          }
+        }, 1000);
+      })();
+    </script>
+  </body>
+
+</html>
